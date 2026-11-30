@@ -14,7 +14,10 @@ python3 scripts/srna_cohort.py --outdir imp --metadata metadata.tsv --group-col 
 ```
 
 The SLURM final job of `submit_srna_pipeline.sh` runs `--compare --report --cohort`; to repeat only that
-job: `submit_srna_pipeline.sh -s samples.tsv -o imp --compare-only`.
+job: `submit_srna_pipeline.sh -s samples.tsv -o imp --compare-only`. A cohort run in batches (one sample sheet per
+batch, same output folder) is better summarised once at the end: submit the batches with `--no-cohort` (comparison
+and reports only), then the cohort over a sheet with all rows, with all models:
+`submit_srna_pipeline.sh -s samples.all.tsv -o imp --cohort-only`.
 
 ```mermaid
 flowchart LR

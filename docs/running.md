@@ -55,7 +55,8 @@ be a different copy. The second line of every log (`# samples=… config=…`) s
 ```
 
 * one array task per sample-sheet row (`--rows 1-10,15`, `--max-parallel 20`),
-* a comparison job after the array (`--dependency afterany`), or `--compare-only`,
+* a comparison job after the array (`--dependency afterany`), or `--compare-only`; `--no-cohort` leaves the
+  cohort summary out of it (batches), `--cohort-only` submits only the cohort summary,
 * inputs and environment are checked before anything is queued; on failures you are asked
   whether to submit anyway,
 * every job activates the environment itself and repeats the check on its node,

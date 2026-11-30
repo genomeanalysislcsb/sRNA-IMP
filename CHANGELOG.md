@@ -1,5 +1,10 @@
 # Changelog
 
+## unreleased
+
+- `submit_srna_pipeline.sh --no-cohort` (comparison and reports without the cohort summary) and `--cohort-only`
+  (only the cohort summary): a cohort run in batches is summarised once at the end, over all rows.
+
 ## v1.0.0 (2026-11-19)
 
 First release, used in the sRNA-IMP paper (Microbiome, submitted).
