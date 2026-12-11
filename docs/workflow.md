@@ -208,6 +208,8 @@ genome browsers or to feed back upstream. For older runs: `-m novel,fragments,bi
      have no Hfq: Hfq-dependent trans-acting sRNAs are not expected there;
    * the best Rfam hit of the locus.
 
+   Validation on BHC01 and the regulator panel: [Regulatory sRNA features](regulatory.md).
+
 ## 9. fragments — tRNA / rRNA fragment analysis (`srna_pipeline.sh`)
 
 Every alignment of the novel BAM overlapping a tRNA, rRNA or tmRNA (`FRAG_TYPES`) on the same strand by

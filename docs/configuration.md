@@ -138,6 +138,9 @@ assembly-based modules depend on a usable metagenome assembly. Check the QC rule
 | `NOVEL_MERGEDIST` | 10 | max. gap within a cluster |
 | `NOVEL_MINLEN`, `NOVEL_MAXLEN` | 18, 250 | cluster length window |
 | `NOVEL_MINREADS` | 10 | min. supporting reads (multi-mappers weighted 1/hits) |
+| `NOVEL_LOCUS_FEATURES` | 1 | locus features (`<s>.loci.tsv`, `<s>.bin_chaperones.tsv`): context, terminator, chaperones of the bin ([Regulatory sRNA features](regulatory.md)) |
+| `NOVEL_UTR3`, `NOVEL_UTR5` | 150, 150 | distance (nt) to the end / start of a gene of the own strand for `utr3` / `utr5` |
+| `NOVEL_TERM_MAX_DG` | −8 | stem-loop energy (kcal/mol) before a U-tract that counts as terminator |
 | `NOVEL_EXCLUDE_ANNOTATED_TYPES` | `tRNA,rRNA,tmRNA` | GFF feature types used by `NOVEL_EXCLUDE_ANNOTATED_MULTI`; adding `ncRNA` removes more spurious loci but also hidden ncRNAs with annotated paralogs |
 | `NOVEL_EXCLUDE_ANNOTATED_MULTI` | 1 | 1 = reads with any alignment on an annotated tRNA / rRNA / tmRNA / ncRNA (same strand) do not support novel loci, so that their multi-mapping alignments on unannotated or partial copies of the same RNA do not become candidates |
 | `CMSCAN_OPTS` | `--rfam --cut_ga` | cmscan options for the candidates |

@@ -34,6 +34,7 @@ nav:
       - Overview of the steps: workflow.md
       - Read definitions : definitions.md
       - Classification hierarchies: classification.md
+      - Regulatory sRNA features: regulatory.md
   - Cohort analysis: cohort.md
   - Reference:
       - Output files: outputs.md
