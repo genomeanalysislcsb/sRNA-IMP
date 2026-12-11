@@ -1397,6 +1397,18 @@ module_novel() {
     log "[13+14/14] no candidate sequences — cmscan/RNAfold skipped"
   fi
 
+  # locus features: context (3' / 5' UTR-derived, between genes, standalone, antisense at the RBS / in the CDS),
+  # intrinsic terminator and U-tail (Hfq / ProQ type), RNA chaperones of the locus' bin, best Rfam hit
+  if [[ "${NOVEL_LOCUS_FEATURES:-1}" -eq 1 ]]; then
+    log "[15] locus features (context, terminator, chaperones of the bin) ..."
+    python3 "$SCRIPTS_DIR/srna_loci.py" --intergenic "$P.candidates.intergenic.bed" \
+      --antisense "$P.candidates.antisense_to_CDS.bed" --annot "$P.annot.bed" --gbed "$GBED" --fasta "$REF" \
+      ${IN_BINS:+--contig2bin "$IN_BINS"} --rfam-tbl "$P.candidates.rfam.tbl" --out-prefix "$P" \
+      --utr3 "${NOVEL_UTR3:-150}" --utr5 "${NOVEL_UTR5:-150}" --max-dg "${NOVEL_TERM_MAX_DG:--6}" \
+      --rnafold "$([[ "$RUN_RNAFOLD" -eq 1 ]] && echo RNAfold || echo "")" 2>> "$L/loci.log" \
+      || warn "srna_loci.py failed (see $L/loci.log)"
+  fi
+
   {
     echo -e "sample\tcategory\treads"
     # bowtie -a --best --strata reports every equally good hit: alignments >> reads
@@ -2090,6 +2102,7 @@ chk_mod_novel() {
     chk_file "RFAM_CM pressed (.i1m)" "$RFAM_CM.i1m"
   fi
   [[ "$RUN_RNAFOLD"  -eq 1 ]] && chk_tool RNAfold
+  [[ "${NOVEL_LOCUS_FEATURES:-1}" -eq 1 ]] && chk_script srna_loci.py
   return 0
 }
 
@@ -2136,6 +2149,7 @@ chk_mod_cohort() {
   chk_py matplotlib
   chk_py numpy
   chk_script srna_cohort.py
+  chk_script srna_regulators.py
   chk_script srna_report.py
   chk_script srna_qc.py
   if [[ -n "${QC_RULES:-}" ]]; then chk_file QC_RULES "$QC_RULES"; else chk_script qc_rules.tsv; fi
@@ -2270,6 +2284,14 @@ run_cohort() {
   set -e
   if [[ $rc -ne 0 ]]; then warn "cohort summary failed (see $L/cohort.log)"; return 1; fi
   log "cohort report: $CDIR/cohort.report.pdf"
+  # known regulatory RNA families by function (iron, envelope, carbon, CsrA sponges, 6S, ...)
+  local rf; rf=$(ls "$CDIR"/tables/cohort.sRNA.rfam_family.counts.tsv "$CDIR"/cohort.sRNA.rfam_family.counts.tsv 2>/dev/null | head -1)
+  if [[ -n "$rf" ]]; then
+    ( activate_env "${ENV_REPORT:-${ENV_DEFAULT:-}}"
+      python3 "$SCRIPTS_DIR/srna_regulators.py" --counts "$rf" ${RFAM_FAMILY_TXT:+--family-txt "$RFAM_FAMILY_TXT"} \
+        --out-prefix "${rf%.rfam_family.counts.tsv}" ) >> "$L/cohort.log" 2>&1 \
+      && log "regulatory RNA panel: ${rf%.rfam_family.counts.tsv}.regulators.{families,categories}.tsv"
+  fi
   rm -f "$CDIR/cohort.params.tsv"
   ( activate_env "${ENV_REPORT:-${ENV_DEFAULT:-}}"
     write_methods all "$CDIR/cohort" --cohort-dir "$CDIR" ) >> "$L/cohort.log" 2>&1 \

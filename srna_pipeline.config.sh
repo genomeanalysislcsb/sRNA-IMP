@@ -195,6 +195,12 @@ RUN_TRNASCAN=0
 RUN_CMSCAN=1
 CMSCAN_OPTS="--rfam --cut_ga --toponly"   # candidates are extracted in read (RNA) orientation: search that strand only; truncated hits allowed
 RUN_RNAFOLD=1
+NOVEL_LOCUS_FEATURES=${NOVEL_LOCUS_FEATURES-1}  # 1 = <s>.loci.tsv: context (utr3 / utr5 / between / standalone /
+                             # antisense_RBS / antisense_CDS), intrinsic terminator + U-tail (Hfq / ProQ type), RNA
+                             # chaperones (Hfq, ProQ, CsrA) of the locus' bin; <s>.bin_chaperones.tsv
+NOVEL_UTR3=${NOVEL_UTR3-150}  # locus starts within N nt after the end of a gene of its strand -> 3' UTR-derived
+NOVEL_UTR5=${NOVEL_UTR5-150}  # locus ends within N nt before the start of a gene of its strand -> 5' UTR / leader
+NOVEL_TERM_MAX_DG=${NOVEL_TERM_MAX_DG--6}  # stem-loop energy (kcal/mol) before a U-tract that counts as terminator
 
 # ------------------------- assembly module ---------------------------
 # one bowtie mapping of the uncollapsed non-human reads to the contigs, used by assembly, novel,

@@ -17,6 +17,25 @@ Open points that are known but not scheduled. Remove an item when it is done (th
   template, sRNA-IMP srna_pipeline.config.sh, which needed a site override file for Expobiome; imp-explorer
   cohort --config).
 
+## Regulatory sRNAs (from Papenfort, Nat Rev Microbiol 2027; branch regulatory-srna)
+
+Done on the branch: locus context, terminator / U-tail, chaperones per bin (srna_loci.py), regulator panel
+(srna_regulators.py). Open:
+
+- **Target prediction**: IntaRNA for novel loci against the mRNAs of the same bin (start codon -150..+100 and CDS);
+  test predicted pairs for negative sRNA-target correlation across samples with the metaT layer.
+- **6S RNA product RNAs** (pRNAs, 14-20 nt, transcribed on 6S RNA when cells leave stationary phase): reads antisense
+  to 6S RNA genes as a growth-state signal; needs a 14-16 nt minimum length for that step (6S is the most abundant
+  panel family in Tarallo: all 69 samples, median ~3,900 reads).
+- **Protospacer search**: spacers of the crispr module against the sample's virus and plasmid contigs (geNomad, once
+  IMP3 runs it) and its own chromosome (self-targeting = endogenous regulation).
+- **Contig origin** of each locus (chromosome / plasmid / virus) from IMP3's geNomad output (phage-encoded sRNAs).
+- **sRNA sponges**: fragments (tRNA 3' ETS, mRNA pieces) complementary to novel sRNAs (IntaRNA sRNA-sRNA). Low priority.
+- Panel caveats: Rfam is biased to Enterobacteria / Firmicutes; cross-clade hits (e.g. the cyanobacterial IsrR in
+  63 of 69 Tarallo samples) should be flagged by the taxon of the hit's bin; add gut-commensal sRNA sets (B.
+  thetaiotaomicron atlas, Ryan et al. 2024; Segatella copri sRNA, El Mouali et al. 2024).
+- Report and cohort: show loci.tsv (context x terminator x chaperone) and the regulator categories.
+
 ## smORFs
 
 - Overlap classes of novel sRNAs with the smORFs of IMP3 (imp3 smorf): sRNA, possible_smorf, small_protein_mRNA / possible

@@ -1,0 +1,60 @@
+# Rfam families of known bacterial regulatory RNAs, grouped by function (Papenfort, Nat Rev Microbiol 25:24-37, 2027,
+# and the references there). family = Rfam family name (as in Rfam family.txt and the rfam_family tables) or a regular
+# expression (re:...). Rfam is biased to Enterobacteria, Firmicutes and model organisms: gut Bacteroidota sRNAs are
+# mostly absent (exception: 6S-Flavo, Bacteroidales_small_SRP).
+family	category	note
+RyhB	iron	Fur-regulated iron-sparing sRNA (E. coli, Salmonella)
+PrrF	iron	RyhB analogue, Pseudomonas
+NrrF	iron	iron-responsive sRNA, Neisseria
+IsrR	iron	antisense to isiA, cyanobacteria
+MicA	envelope	sigma-E sRNA, outer membrane proteins
+RybB	envelope	sigma-E sRNA, outer membrane proteins
+MicL	envelope	sigma-E sRNA, Lpp
+MicF	envelope	ompF
+MicC	envelope	ompC / ompD
+MicX	envelope	outer membrane protein, Vibrio
+OmrA-B	envelope	outer membrane proteins, OmpR-regulated
+SdsR_RyeB	envelope	stationary-phase sRNA, OmpD / TolC
+Spot_42	carbon	CRP-cAMP repressed, secondary carbon sources (also encodes SpfP)
+SgrS	carbon	sugar-phosphate stress (also encodes SgrT)
+GlmY_tke1	carbon	GlmY, sequesters RapZ (glmS activation cascade)
+GlmZ_SraJ	carbon	GlmZ, activates glmS
+CrcZ	carbon	Hfq/Crc sponge, carbon catabolite repression (Pseudomonas)
+RsaE	carbon	central carbon metabolism, Staphylococcus / Bacillus (RoxS)
+CsrB	CsrA sponge	sequesters CsrA
+CsrC	CsrA sponge	sequesters CsrA
+RsmY	CsrA sponge	sequesters RsmA (Pseudomonas)
+PrrB_RsmZ	CsrA sponge	sequesters RsmA
+rsmX	CsrA sponge	sequesters RsmA
+RsmV	CsrA sponge	sequesters RsmA
+RsmW	CsrA sponge	sequesters RsmA
+6S	6S RNA	RNA polymerase sigma-70 sequestration, stationary phase
+6S-Flavo	6S RNA	6S RNA of Bacteroidota / Flavobacteria
+OxyS	stress	oxidative stress
+GcvB	stress	amino acid transport
+ArcZ	stress	rpoS activation, anaerobic / redox
+DsrA	stress	rpoS activation, cold
+RprA	stress	rpoS activation, envelope
+Qrr	quorum sensing & virulence	Vibrio quorum sensing (HapR / AphA)
+VqmR	quorum sensing & virulence	Vibrio DPO autoinducer, biofilm
+RNAIII	quorum sensing & virulence	S. aureus agr effector, dual-function (hld)
+PhrS	quorum sensing & virulence	Pseudomonas, PqsR / quorum sensing
+RsaC	quorum sensing & virulence	S. aureus
+RsaD	quorum sensing & virulence	S. aureus
+tfoR	quorum sensing & virulence	Vibrio competence
+re:^isr[A-P]$	quorum sensing & virulence	Salmonella pathogenicity-island sRNAs
+IsrM	quorum sensing & virulence	Salmonella pathogenicity-island sRNA
+sok	toxin-antitoxin	antisense antitoxin (hok/sok)
+symR	toxin-antitoxin	antisense antitoxin (symE)
+rdlD	toxin-antitoxin	antitoxin (ldr)
+ohsC_RNA	toxin-antitoxin	antitoxin (shoB)
+RatA	toxin-antitoxin	antitoxin (txpA), Bacillus
+SIB_RNA	toxin-antitoxin	antitoxin (ibs)
+tmRNA	housekeeping	trans-translation, ribosome rescue
+tmRNA_permuted	housekeeping	two-piece tmRNA
+re:^RNaseP_	housekeeping	RNase P RNA
+Bacteria_small_SRP	housekeeping	4.5S RNA, signal recognition particle
+Bacteroidales_small_SRP	housekeeping	4.5S RNA of Bacteroidales
+Bacteria_large_SRP	housekeeping	SRP RNA
+tracrRNA	CRISPR	trans-activating crRNA (type II)
+re:^CRISPR-DR	CRISPR	CRISPR direct repeats (crRNA processing)

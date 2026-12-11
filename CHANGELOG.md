@@ -2,6 +2,15 @@
 
 ## unreleased
 
+- **Novel locus features** (module novel, `scripts/srna_loci.py`, `<s>.loci.tsv`): genomic context of each candidate
+  (3′ / 5′ UTR-derived, between genes, standalone, antisense at the RBS or in the CDS), intrinsic terminator and
+  U-tail (Hfq / ProQ type; RNAfold or a built-in stem-loop scan), RNA chaperones (Hfq, ProQ, CsrA) encoded by the
+  locus' bin (`<s>.bin_chaperones.tsv`) and the best Rfam hit. Settings `NOVEL_LOCUS_FEATURES`, `NOVEL_UTR3`,
+  `NOVEL_UTR5`, `NOVEL_TERM_MAX_DG`.
+- **Known regulatory RNAs by function** (`scripts/srna_regulators.py`, panel `scripts/regulatory_srna_families.tsv`,
+  run after the cohort summary): Rfam families of iron, envelope-stress, carbon, CsrA-sponge, 6S, stress,
+  quorum-sensing / virulence, toxin-antitoxin, housekeeping and CRISPR RNAs, per family and summed per category.
+
 - `submit_srna_pipeline.sh --no-cohort` (comparison and reports without the cohort summary) and `--cohort-only`
   (only the cohort summary): a cohort run in batches is summarised once at the end, over all rows.
 

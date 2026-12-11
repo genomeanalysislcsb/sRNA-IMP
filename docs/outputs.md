@@ -56,6 +56,8 @@ types of a sample.
 | assembly | `assembly/<s>.functions.tsv`, `.length_dist.tsv`, `.mapping_summary.tsv` | reads per functional term of the CDS; read lengths mapped / unmapped; mapping numbers |
 | novel | `Analysis/<type>/novel/<s>.sorted.bam` | all alignments on contigs (used by fragments, bins) |
 | novel | `novel/<s>.candidates.{intergenic,antisense_to_CDS}.bed`, `.candidates.no_rfam.RNAfold.txt`, `.assembly.summary.tsv` | novel ncRNA candidates |
+| novel | `novel/<s>.loci.tsv`, `novel/<s>.bin_chaperones.tsv` | per locus: context (utr3, utr5, between, standalone, antisense_RBS, antisense_CDS), terminator and U-tail, chaperones of its bin, Rfam hit; per bin: Hfq, ProQ, CsrA genes |
+| cohort | `Cohort/tables/cohort.sRNA.regulators.{families,categories}.tsv` | known regulatory RNA families (`scripts/regulatory_srna_families.tsv`) grouped by function: iron, envelope, carbon, CsrA sponge, 6S RNA, stress, quorum sensing & virulence, toxin-antitoxin, housekeeping, CRISPR |
 | fragments | `Analysis/<type>/fragments/<s>.fragments.{features,classes,lengths,ends,summary}.tsv` | fragment classes and profiles |
 | fragments | `Analysis/<type>/fragments/<s>.integrity{,.profile,.features}.tsv` | RNA integrity indicators |
 | bins | `Analysis/<type>/bins/<s>.{contig,feature,category,bin,taxon}_counts.tsv` | counts by contig, feature, bin, taxon; `bin_counts.tsv` also has GTDB classification, completeness, contamination and quality (HQ ≥ 90 % / < 5 %, MQ ≥ 50 % / < 10 %, else LQ) |

@@ -184,6 +184,26 @@ genome browsers or to feed back upstream. For older runs: `-m novel,fragments,bi
 5. candidates (reads are stranded): only clusters with **no feature on their own strand**; of these
    **intergenic** = no feature on either strand, **antisense to CDS** = opposite a CDS;
 6. candidates with an Rfam hit (`cmscan CMSCAN_OPTS`, default `--rfam --cut_ga --toponly`: only the RNA strand of the candidate; truncated hits are allowed since candidates are fragments of longer RNAs) are separated; the rest are folded (`RNAfold`).
+7. **locus features** (`scripts/srna_loci.py`, `NOVEL_LOCUS_FEATURES=1`): what tells a regulatory sRNA from a
+   degradation fragment (Papenfort, *Nat. Rev. Microbiol.* 2027), per candidate in `<s>.loci.tsv`:
+   * **context**, in transcript direction, relative to the genes of the locus' own strand: `utr3` (starts within
+     `NOVEL_UTR3` = 150 nt after the end of a gene: 3′ UTR-derived sRNAs, often cut off by RNase E), `utr5` (ends
+     within `NOVEL_UTR5` = 150 nt before a gene start: leaders, riboswitches, 5′ UTR-derived sRNAs), `between` (both:
+     the gap of two genes of an operon), `standalone` (no gene of its strand nearby: own promoter);
+     antisense loci are `antisense_RBS` when they cover the translation start (start codon ± 30 nt) of the opposite
+     CDS — the window most cis-antisense and trans sRNAs act on — else `antisense_CDS`;
+   * **intrinsic terminator**: a stem-loop followed by a U-tract (≥ 4 U in its first 8 nt) whose U-tract starts
+     within 30 nt of the locus' 3′ end; the site with the lowest stem energy minus 1 kcal/mol per U (as
+     TransTermHP weighs hairpin and tail) is taken, and it counts as terminator at ≤ `NOVEL_TERM_MAX_DG` (−6
+     kcal/mol). The energy is RNAfold's MFE of the 40 nt before the tract, or, without RNAfold, a built-in scan of
+     perfect stems (4–15 pairs, G-U allowed, loop 3–12) with Turner 2004 stacking, loop-initiation and terminal AU
+     penalties (`term_method`). The *E. coli* trp terminator scores −9.7 kcal/mol in the scan (RNAfold about −11);
+   * **U-tail**: consecutive U after the stem (`u_run`) and `tail_class` long (≥ 6 U, the tails Hfq prefers),
+     short (3–5 U, enough for ProQ) or none;
+   * **RNA chaperones of the locus' bin**: Hfq (Pfam PF17209 or gene *hfq*), ProQ/FinO (PF04352, *proQ*), CsrA/RsmA
+     (PF02599, *csrA*/*rsmA*) among the bin's CDS (`<s>.bin_chaperones.tsv` lists them per bin). Many gut Bacteroidota
+     have no Hfq: Hfq-dependent trans-acting sRNAs are not expected there;
+   * the best Rfam hit of the locus.
 
 ## 9. fragments — tRNA / rRNA fragment analysis (`srna_pipeline.sh`)
 
