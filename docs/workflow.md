@@ -203,7 +203,8 @@ genome browsers or to feed back upstream. For older runs: `-m novel,fragments,bi
    * **U-tail**: consecutive U after the stem (`u_run`) and `tail_class` long (≥ 6 U, the tails Hfq prefers),
      short (3–5 U, enough for ProQ) or none;
    * **RNA chaperones of the locus' bin**: Hfq (Pfam PF17209 or gene *hfq*), ProQ/FinO (PF04352, *proQ*), CsrA/RsmA
-     (PF02599, *csrA*/*rsmA*) among the bin's CDS (`<s>.bin_chaperones.tsv` lists them per bin). Many gut Bacteroidota
+     (PF02599, *csrA*, product "carbon storage regulator"; not the gene name *rsmA*, which Bakta gives the universal
+     16S rRNA methyltransferase KsgA) among the bin's CDS (`<s>.bin_chaperones.tsv` lists them per bin). Many gut Bacteroidota
      have no Hfq: Hfq-dependent trans-acting sRNAs are not expected there;
    * the best Rfam hit of the locus.
 

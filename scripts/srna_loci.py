@@ -24,8 +24,9 @@ literature uses to tell a likely sRNA from a degradation fragment (see e.g. Pape
                RNAfold is found) separates far less (42 % vs 32 % at -8: any 40 nt fold) and is only reported.
   u_tail       consecutive U after the stem (u_run) and U in the first 8 nt (u8). tail_class: long (>= 6 U: the
                poly(U) tails Hfq prefers), short (3-5 U: enough for ProQ), none
-  chaperones   RNA chaperones encoded by the locus' bin (MAG): Hfq (Pfam PF17209 or gene hfq), ProQ/FinO (PF04352 or
-               gene proQ), CsrA/RsmA (PF02599 or gene csrA/rsmA). Many gut Bacteroidota have no Hfq: trans-acting
+  chaperones   RNA chaperones encoded by the locus' bin (MAG): Hfq (Pfam PF17209, gene hfq or product), ProQ/FinO
+               (PF04352, gene proQ or product), CsrA/RsmA (PF02599, gene csrA or product "carbon storage regulator";
+               not the gene name rsmA, which is the universal 16S rRNA methyltransferase KsgA). Many gut Bacteroidota have no Hfq: trans-acting
                Hfq-dependent sRNAs are not expected there.
   rfam         best Rfam hit of the locus (module novel's cmscan), if any
 
@@ -43,7 +44,12 @@ import tempfile
 
 CHAPERONES = {"Hfq": (("PF17209",), ("hfq",)),
               "ProQ": (("PF04352",), ("proq",)),
-              "CsrA": (("PF02599",), ("csra", "rsma"))}
+              "CsrA": (("PF02599",), ("csra",))}
+# not the gene name rsmA: in Bakta / RefSeq it is the universal 16S rRNA dimethyltransferase (KsgA), present in every
+# bacterium; CsrA homologues named RsmA / RsmE (Pseudomonas) are found by Pfam PF02599 or their product name
+PRODUCT = {"Hfq": ("rna chaperone hfq", "rna-binding protein hfq"),
+           "ProQ": ("rna chaperone proq", "proq/fino"),
+           "CsrA": ("carbon storage regulator", "translational regulator csra")}
 
 # Turner 2004 Watson-Crick stacks, key (pair1, pair2) for 5'-a1 a2-3' / 3'-b1 b2-5' (pair = a + b), kcal/mol at
 # 37 C; the reverse stack (b2a2, b1a1) has the same energy. Stacks with a G-U pair are approximated (GU_STACK).
@@ -272,9 +278,8 @@ def chaperones(gbed, c2b):
             low = attr.lower()
             gene = (re.search(r"(?:^|;)gene=([^;]+)", attr) or [None, ""])[1].lower()
             for name, (pfams, genes) in CHAPERONES.items():
-                if any(pf in attr for pf in pfams) or gene in genes or \
-                        (name == "Hfq" and "rna chaperone hfq" in low) or \
-                        (name == "ProQ" and "rna chaperone proq" in low):
+                if any(re.search(r"\b%s(\.\d+)?\b" % pf, attr) for pf in pfams) or gene in genes or \
+                        any(t in low for t in PRODUCT[name]):
                     out[c2b.get(f[0], "unbinned")][name].append(f[3] if f[3] not in ("", ".") else
                                                                  "%s:%s-%s" % (f[0], f[1], f[2]))
     return out
