@@ -58,7 +58,10 @@ def stack(p1, p2):
 
 
 def open_in(p):
-    return gzip.open(p, "rt") if p.endswith(".gz") else open(p)
+    """plain or gzip / bgzip text, recognised by content, not by the name"""
+    with open(p, "rb") as fh:
+        gz = fh.read(2) == b"\x1f\x8b"
+    return gzip.open(p, "rt") if gz else open(p)
 
 
 def revcomp(s):
@@ -223,6 +226,13 @@ def tail_class(run):
 
 def load_fasta(path, want):
     seqs, cur, buf = {}, None, []
+    with open(path, "rb") as raw:
+        head = raw.read(2)
+    if head == b"\x1f\x8b":
+        with gzip.open(path, "rb") as g:
+            head = g.read(1)
+    if not head.startswith(b">"):
+        sys.exit("srna_loci.py: %s is not a FASTA file (plain or gzip); check --fasta" % path)
     with open_in(path) as fh:
         for ln in fh:
             if ln.startswith(">"):
