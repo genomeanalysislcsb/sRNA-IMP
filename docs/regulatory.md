@@ -2,8 +2,8 @@
 
 Most bacterial regulatory sRNAs are 40–300 nt, act together with an RNA chaperone (Hfq, ProQ or CsrA) and come from
 characteristic places in the genome: their own promoter in an intergenic region, or the 5′ or 3′ UTR of an mRNA, often
-cut off by RNase E; their 3′ end is usually an intrinsic terminator with a poly(U) tail (review: Papenfort, *Nat. Rev.
-Microbiol.* 25:24–37, 2027). sRNA-IMP adds these features to the novel loci and summarises the known regulatory RNA
+cut off by RNase E; their 3′ end is usually an intrinsic terminator with a poly(U) tail (review: Papenfort 2027 [^1];
+chaperones: Holmqvist & Vogel 2018 [^2]). sRNA-IMP adds these features to the novel loci and summarises the known regulatory RNA
 families of each cohort, so that likely regulators can be told from fragments of longer RNAs.
 
 Small RNA-seq libraries (reads of 18–100 nt here) mostly capture **fragments** of such RNAs: a locus is a cluster of
@@ -18,14 +18,14 @@ candidate locus, and `novel/<s>.bin_chaperones.tsv`, one row per bin.
 |---|---|
 | `context` | position relative to the genes of the locus' own strand, in transcript direction: `utr3` (starts within `NOVEL_UTR3` = 150 nt after the end of a gene: 3′ UTR-derived), `utr5` (ends within `NOVEL_UTR5` = 150 nt before a gene start: leaders, riboswitches, 5′ UTR-derived), `between` (both: the gap between two genes, e.g. in an operon), `standalone` (no gene of its strand nearby); antisense loci: `antisense_RBS` (covers the start codon ± 30 nt of the opposite CDS, where most cis- and trans-acting sRNAs act), `antisense_CDS` (elsewhere opposite a CDS) |
 | `neighbours`, `distances` | upstream and downstream gene of the own strand and the distances (`upstream|downstream`) |
-| `terminator`, `term_dG`, `term_stem`, `term_loop`, `term_offset`, `hairpin` | intrinsic terminator: a stem-loop ending 0–3 nt before a U-tract (≥ 4 U in its first 8 nt) that starts within 30 nt of the locus' 3′ end; the site with the lowest stem energy minus 1 kcal/mol per U (stem and tail weighed together, as in TransTermHP) is reported, and it is a terminator at ≤ `NOVEL_TERM_MAX_DG` (−8 kcal/mol) |
+| `terminator`, `term_dG`, `term_stem`, `term_loop`, `term_offset`, `hairpin` | intrinsic terminator: a stem-loop ending 0–3 nt before a U-tract (≥ 4 U in its first 8 nt) that starts within 30 nt of the locus' 3′ end; the site with the lowest stem energy minus 1 kcal/mol per U (stem and tail weighed together, as in TransTermHP) is reported, and it is a terminator at ≤ `NOVEL_TERM_MAX_DG` (−8 kcal/mol) [^4] |
 | `term_mfe_rnafold` | RNAfold's MFE of the same 40 nt (only reported, see the validation) |
 | `u_run`, `u8`, `tail_class` | consecutive U after the stem, U in the first 8 nt; `long` (≥ 6 U: the poly(U) tails Hfq prefers), `short` (3–5 U: enough for ProQ), `none` |
 | `bin`, `bin_hfq`, `bin_proq`, `bin_csra` | the locus' bin and whether the bin encodes Hfq (Pfam PF17209, gene *hfq*, product), ProQ/FinO (PF04352, *proQ*, product), CsrA (PF02599, *csrA*, product "carbon storage regulator") |
 | `rfam` | best Rfam hit of the locus (module novel's cmscan) |
 
 **Stem-loop energy.** Perfect stems of 4–15 pairs (G-U allowed) with a hairpin loop of 3–12 nt, scored with the
-Turner 2004 stacking energies, hairpin-loop initiation and terminal AU / GU penalties; stems that contain a run of
+Turner 2004 stacking energies [^3], hairpin-loop initiation and terminal AU / GU penalties; stems that contain a run of
 ≥ 4 U are skipped (they pair the U-tract itself). The *E. coli* trp terminator scores −9.7 kcal/mol (RNAfold about −11),
 random sequence about 0. The scan needs no external tool, so the calls are the same with or without RNAfold.
 
@@ -106,5 +106,19 @@ taxon of the hit's bin.
 - 6S RNA product RNAs (14–20 nt reads antisense to 6S RNA genes) as a growth-state signal.
 - Contig origin of each locus (chromosome / plasmid / virus) and a protospacer search for the crRNAs, from IMP3's
   geNomad output (planned in IMP3).
-- Flags for cross-clade Rfam hits; gut-commensal sRNA sets (*B. thetaiotaomicron* atlas, Ryan et al. 2024;
-  *Segatella copri*, El Mouali et al. 2024).
+- Flags for cross-clade Rfam hits; gut-commensal sRNA sets (*B. thetaiotaomicron* atlas [^5]; *Segatella copri*
+  [^6]).
+
+## References
+
+[^1]: Papenfort, K. Bacterial small regulatory RNAs. *Nat. Rev. Microbiol.* **25**, 24–37 (2027).
+    [doi:10.1038/s41579-026-01353-4](https://doi.org/10.1038/s41579-026-01353-4)
+[^2]: Holmqvist, E. & Vogel, J. RNA-binding proteins in bacteria. *Nat. Rev. Microbiol.* **16**, 601–615 (2018).
+[^3]: Mathews, D. H. et al. Incorporating chemical modification constraints into a dynamic programming algorithm for
+    prediction of RNA secondary structure. *Proc. Natl Acad. Sci. USA* **101**, 7287–7292 (2004).
+[^4]: Kingsford, C. L., Ayanbule, K. & Salzberg, S. L. Rapid, accurate, computational discovery of Rho-independent
+    transcription terminators illuminates their relationship to DNA uptake. *Genome Biol.* **8**, R22 (2007).
+[^5]: Ryan, D. et al. An expanded transcriptome atlas for *Bacteroides thetaiotaomicron* reveals a small RNA that
+    modulates tetracycline sensitivity. *Nat. Microbiol.* **9**, 1130–1144 (2024).
+[^6]: El Mouali, Y. et al. The RNA landscape of the human commensal *Segatella copri* reveals a small RNA essential for
+    gut colonization. *Cell Host Microbe* **32**, 1910–1926.e6 (2024).

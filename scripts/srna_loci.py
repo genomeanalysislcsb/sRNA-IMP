@@ -3,7 +3,8 @@
 srna_loci.py — features of the novel sRNA loci (module novel, last step)
 
 For every candidate locus (intergenic and antisense-to-CDS BEDs of module novel) it adds what the regulatory-sRNA
-literature uses to tell a likely sRNA from a degradation fragment (see e.g. Papenfort, Nat Rev Microbiol 2027):
+literature uses to tell a likely sRNA from a degradation fragment (Papenfort, Bacterial small regulatory RNAs, Nat Rev
+Microbiol 25:24-37, 2027, doi:10.1038/s41579-026-01353-4):
 
   context      where the locus lies relative to the genes on its own strand, in transcript direction:
                utr3        within --utr3 nt downstream of the end of a gene (3' UTR-derived sRNA, often cut off by

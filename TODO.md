@@ -17,7 +17,7 @@ Open points that are known but not scheduled. Remove an item when it is done (th
   template, sRNA-IMP srna_pipeline.config.sh, which needed a site override file for Expobiome; imp-explorer
   cohort --config).
 
-## Regulatory sRNAs (from Papenfort, Nat Rev Microbiol 2027; branch regulatory-srna)
+## Regulatory sRNAs (branch regulatory-srna; Papenfort, Nat Rev Microbiol 25:24-37, 2027, doi:10.1038/s41579-026-01353-4)
 
 Done on the branch: locus context, terminator / U-tail, chaperones per bin (srna_loci.py), regulator panel
 (srna_regulators.py). Open:

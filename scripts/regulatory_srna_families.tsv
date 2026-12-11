@@ -1,5 +1,5 @@
-# Rfam families of known bacterial regulatory RNAs, grouped by function (Papenfort, Nat Rev Microbiol 25:24-37, 2027,
-# and the references there). family = Rfam family name (as in Rfam family.txt and the rfam_family tables) or a regular
+# Rfam families of known bacterial regulatory RNAs, grouped by function (Papenfort, Bacterial small regulatory RNAs,
+# Nat Rev Microbiol 25:24-37, 2027, doi:10.1038/s41579-026-01353-4, and the references there). family = Rfam family name (as in Rfam family.txt and the rfam_family tables) or a regular
 # expression (re:...). Rfam is biased to Enterobacteria, Firmicutes and model organisms: gut Bacteroidota sRNAs are
 # mostly absent (exception: 6S-Flavo, Bacteroidales_small_SRP).
 family	category	note
