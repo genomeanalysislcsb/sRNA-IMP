@@ -16,9 +16,12 @@ literature uses to tell a likely sRNA from a degradation fragment (see e.g. Pape
                                    RNA at the ribosome-binding site)
                antisense_CDS       opposite the rest of a CDS
   terminator   intrinsic (Rho-independent) terminator at the 3' end: a stem-loop followed by a U-tract within
-               --term-window nt of the locus' 3' end. Stem-loop energy from RNAfold (--rnafold, if found) or a
-               built-in stem-loop scan (nearest-neighbour stacking, hairpin-loop initiation, terminal AU/GU
-               penalties); `term_method` says which.
+               --term-window nt of the locus' 3' end, called from a stem-loop scan of the sequence before the
+               tract (perfect stems of 4-15 pairs ending 0-3 nt before it, G-U allowed, loop 3-12; Turner 2004
+               stacking, hairpin-loop initiation, terminal AU/GU penalties) at <= --max-dg (-8 kcal/mol).
+               Calibrated on BHC01 sRNA-Int (2,033 loci vs the same loci shifted 300 nt): 12.4 % vs 3.0 % at -8
+               (4.1x), 10.9 % vs 2.3 % at -10. RNAfold's MFE of the same window (column term_mfe_rnafold, if
+               RNAfold is found) separates far less (42 % vs 32 % at -8: any 40 nt fold) and is only reported.
   u_tail       consecutive U after the stem (u_run) and U in the first 8 nt (u8). tail_class: long (>= 6 U: the
                poly(U) tails Hfq prefers), short (3-5 U: enough for ProQ), none
   chaperones   RNA chaperones encoded by the locus' bin (MAG): Hfq (Pfam PF17209 or gene hfq), ProQ/FinO (PF04352 or
@@ -311,8 +314,10 @@ def main(argv=None):
                     "end  [30]")
     ap.add_argument("--hairpin-len", type=int, default=40, help="sequence before the U-tract folded  [40]")
     ap.add_argument("--min-u8", type=int, default=4, help="U in the first 8 nt of the tract  [4]")
-    ap.add_argument("--max-dg", type=float, default=-6.0, help="stem-loop energy of a terminator, kcal/mol  [-6]")
-    ap.add_argument("--rnafold", default="RNAfold", help="RNAfold executable; '' = built-in stem-loop scan")
+    ap.add_argument("--max-dg", type=float, default=-8.0, help="stem-loop energy of a terminator (scan), kcal/mol  "
+                    "[-8]")
+    ap.add_argument("--rnafold", default="RNAfold", help="RNAfold executable for the extra column term_mfe_rnafold; "
+                    "'' = none")
     a = ap.parse_args(argv)
 
     loci = read_bed(a.intergenic, "intergenic") + read_bed(a.antisense, "antisense_CDS")
@@ -353,15 +358,14 @@ def main(argv=None):
         for name in CHAPERONES:
             r["bin_" + name.lower()] = "yes" if b.get(name) else ("no" if chap else "")
         rows.append(r)
-    if hp:                                                  # RNAfold MFE replaces the scan's energy
+    if hp:                                                  # RNAfold MFE of the window: reported, not used
         mfe = rnafold_batch(hp, exe)
         for k, g in mfe.items():
-            r = rows[int(k)]
-            r["term_dG"], r["term_method"] = g, "RNAfold"
-            r["terminator"] = "yes" if g <= a.max_dg else "no"
+            rows[int(k)]["term_mfe_rnafold"] = g
 
     cols = ["locus", "contig", "start", "end", "strand", "length", "reads", "class", "context", "neighbours",
-            "distances", "rfam", "terminator", "term_dG", "term_method", "term_offset", "u_run", "u8", "tail_class",
+            "distances", "rfam", "terminator", "term_dG", "term_method", "term_mfe_rnafold", "term_offset", "u_run", "u8",
+            "tail_class",
             "hairpin", "bin", "bin_hfq", "bin_proq", "bin_csra"]
     with open(a.out_prefix + ".loci.tsv", "w") as out:
         out.write("\t".join(cols) + "\n")
@@ -374,9 +378,9 @@ def main(argv=None):
             out.write("\t".join([b] + [str(len(g.get(n, []))) for n in CHAPERONES] +
                                 [",".join(g.get(n, [])) for n in CHAPERONES]) + "\n")
     n = collections.Counter(r["context"] for r in rows)
-    sys.stderr.write("[loci] %d loci: %s; terminators %d; RNAfold %s\n" % (
+    sys.stderr.write("[loci] %d loci: %s; terminators %d; RNAfold MFE column %s\n" % (
         len(rows), ", ".join("%s %d" % kv for kv in sorted(n.items())),
-        sum(r["terminator"] == "yes" for r in rows), "yes" if exe else "no (stem-loop scan)"))
+        sum(r["terminator"] == "yes" for r in rows), "yes" if exe else "no"))
     return 0
 
 

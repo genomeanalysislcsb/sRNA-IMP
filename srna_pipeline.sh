@@ -1404,7 +1404,7 @@ module_novel() {
     python3 "$SCRIPTS_DIR/srna_loci.py" --intergenic "$P.candidates.intergenic.bed" \
       --antisense "$P.candidates.antisense_to_CDS.bed" --annot "$P.annot.bed" --gbed "$GBED" --fasta "$REF" \
       ${IN_BINS:+--contig2bin "$IN_BINS"} --rfam-tbl "$P.candidates.rfam.tbl" --out-prefix "$P" \
-      --utr3 "${NOVEL_UTR3:-150}" --utr5 "${NOVEL_UTR5:-150}" --max-dg "${NOVEL_TERM_MAX_DG:--6}" \
+      --utr3 "${NOVEL_UTR3:-150}" --utr5 "${NOVEL_UTR5:-150}" --max-dg "${NOVEL_TERM_MAX_DG:--8}" \
       --rnafold "$([[ "$RUN_RNAFOLD" -eq 1 ]] && echo RNAfold || echo "")" 2>> "$L/loci.log" \
       || warn "srna_loci.py failed (see $L/loci.log)"
   fi

@@ -200,7 +200,8 @@ NOVEL_LOCUS_FEATURES=${NOVEL_LOCUS_FEATURES-1}  # 1 = <s>.loci.tsv: context (utr
                              # chaperones (Hfq, ProQ, CsrA) of the locus' bin; <s>.bin_chaperones.tsv
 NOVEL_UTR3=${NOVEL_UTR3-150}  # locus starts within N nt after the end of a gene of its strand -> 3' UTR-derived
 NOVEL_UTR5=${NOVEL_UTR5-150}  # locus ends within N nt before the start of a gene of its strand -> 5' UTR / leader
-NOVEL_TERM_MAX_DG=${NOVEL_TERM_MAX_DG--6}  # stem-loop energy (kcal/mol) before a U-tract that counts as terminator
+NOVEL_TERM_MAX_DG=${NOVEL_TERM_MAX_DG--8}  # stem-loop energy (kcal/mol, scan) before a U-tract that counts as
+                             # terminator; BHC01 sRNA-Int: 12.4 % of loci vs 3.0 % of loci shifted by 300 nt
 
 # ------------------------- assembly module ---------------------------
 # one bowtie mapping of the uncollapsed non-human reads to the contigs, used by assembly, novel,

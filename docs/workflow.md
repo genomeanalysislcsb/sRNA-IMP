@@ -194,10 +194,12 @@ genome browsers or to feed back upstream. For older runs: `-m novel,fragments,bi
      CDS — the window most cis-antisense and trans sRNAs act on — else `antisense_CDS`;
    * **intrinsic terminator**: a stem-loop followed by a U-tract (≥ 4 U in its first 8 nt) whose U-tract starts
      within 30 nt of the locus' 3′ end; the site with the lowest stem energy minus 1 kcal/mol per U (as
-     TransTermHP weighs hairpin and tail) is taken, and it counts as terminator at ≤ `NOVEL_TERM_MAX_DG` (−6
-     kcal/mol). The energy is RNAfold's MFE of the 40 nt before the tract, or, without RNAfold, a built-in scan of
-     perfect stems (4–15 pairs, G-U allowed, loop 3–12) with Turner 2004 stacking, loop-initiation and terminal AU
-     penalties (`term_method`). The *E. coli* trp terminator scores −9.7 kcal/mol in the scan (RNAfold about −11);
+     TransTermHP weighs hairpin and tail) is taken, and it counts as terminator at ≤ `NOVEL_TERM_MAX_DG` (−8
+     kcal/mol). The energy comes from a scan of perfect stems (4–15 pairs ending 0–3 nt before the tract, G-U allowed,
+     loop 3–12) with Turner 2004 stacking, loop-initiation and terminal AU penalties; the *E. coli* trp terminator
+     scores −9.7 kcal/mol. Calibration on BHC01 sRNA-Int, against the same 2,033 loci shifted by 300 nt: 12.4 % vs
+     3.0 % terminators at −8 (4.1×), 10.9 % vs 2.3 % at −10. RNAfold's MFE of the 40 nt before the tract separates
+     far less (42 % vs 32 % at −8: almost any 40 nt fold), so it is only reported (`term_mfe_rnafold`);
    * **U-tail**: consecutive U after the stem (`u_run`) and `tail_class` long (≥ 6 U, the tails Hfq prefers),
      short (3–5 U, enough for ProQ) or none;
    * **RNA chaperones of the locus' bin**: Hfq (Pfam PF17209 or gene *hfq*), ProQ/FinO (PF04352, *proQ*), CsrA/RsmA
